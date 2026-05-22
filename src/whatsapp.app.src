@@ -1,0 +1,23 @@
+{application, whatsapp, [
+    {description, "WhatsApp Live - Real-time chat application built with Erlang/OTP"},
+    {vsn, "0.1.0"},
+    {registered, [
+        whatsapp_sup,
+        whatsapp_user_server,
+        whatsapp_chat_server
+    ]},
+    {mod, {whatsapp_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        crypto,
+        cowboy,
+        jsx
+    ]},
+    {env, [
+        {port, 8080}
+    ]},
+    {modules, []},
+    {licenses, ["Apache-2.0"]},
+    {links, []}
+]}.
