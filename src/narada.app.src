@@ -1,0 +1,23 @@
+{application, narada, [
+    {description, "Narada - Real-time chat application built with Erlang/OTP"},
+    {vsn, "0.1.0"},
+    {registered, [
+        narada_sup,
+        narada_user_server,
+        narada_chat_server
+    ]},
+    {mod, {narada_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        crypto,
+        cowboy,
+        jsx
+    ]},
+    {env, [
+        {port, 8080}
+    ]},
+    {modules, []},
+    {licenses, ["Apache-2.0"]},
+    {links, []}
+]}.
