@@ -1,4 +1,4 @@
--module(whatsapp_chat_server).
+-module(narada_chat_server).
 -behaviour(gen_server).
 
 -export([start_link/0]).
@@ -274,7 +274,7 @@ group_to_map(#group{id = Id, name = Name, creator = Creator,
     }.
 
 deliver_message(To, Msg) ->
-    case whatsapp_user_server:get_ws_pid(To) of
+    case narada_user_server:get_ws_pid(To) of
         {ok, Pid} when is_pid(Pid) ->
             MsgMap = message_to_map(Msg),
             Payload = jsx:encode(#{type => <<"message">>, message => MsgMap}),
@@ -284,7 +284,7 @@ deliver_message(To, Msg) ->
     end.
 
 notify_user(Username, Data) ->
-    case whatsapp_user_server:get_ws_pid(Username) of
+    case narada_user_server:get_ws_pid(Username) of
         {ok, Pid} when is_pid(Pid) ->
             Payload = jsx:encode(Data),
             Pid ! {send_ws, Payload};

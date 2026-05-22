@@ -1,4 +1,4 @@
--module(whatsapp_user_server).
+-module(narada_user_server).
 -behaviour(gen_server).
 
 -export([start_link/0]).

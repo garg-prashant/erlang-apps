@@ -1,12 +1,12 @@
-{application, whatsapp, [
-    {description, "WhatsApp Live - Real-time chat application built with Erlang/OTP"},
+{application, narada, [
+    {description, "Narada - Real-time chat application built with Erlang/OTP"},
     {vsn, "0.1.0"},
     {registered, [
-        whatsapp_sup,
-        whatsapp_user_server,
-        whatsapp_chat_server
+        narada_sup,
+        narada_user_server,
+        narada_chat_server
     ]},
-    {mod, {whatsapp_app, []}},
+    {mod, {narada_app, []}},
     {applications, [
         kernel,
         stdlib,

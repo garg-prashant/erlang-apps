@@ -1,6 +1,6 @@
-# WhatsApp Live
+# Narada
 
-A real-time chat application built with **Erlang/OTP** and **Cowboy**, featuring a WhatsApp-inspired UI.
+A real-time chat application built with **Erlang/OTP** and **Cowboy**, featuring a modern dark theme UI.
 
 ## Features
 
@@ -14,17 +14,17 @@ A real-time chat application built with **Erlang/OTP** and **Cowboy**, featuring
 - **Emoji picker**
 - **Chat history** (in-memory with ETS)
 - **Mobile responsive** design
-- **WhatsApp-style dark theme UI**
+- **Dark theme UI**
 
 ## Architecture
 
 ```
-whatsapp_app (OTP Application)
-├── whatsapp_sup (Supervisor)
-│   ├── whatsapp_user_server (GenServer - user management)
-│   └── whatsapp_chat_server (GenServer - chat & message management)
-├── whatsapp_ws_handler (Cowboy WebSocket handler)
-├── whatsapp_api_handler (REST API handler)
+narada_app (OTP Application)
+├── narada_sup (Supervisor)
+│   ├── narada_user_server (GenServer - user management)
+│   └── narada_chat_server (GenServer - chat & message management)
+├── narada_ws_handler (Cowboy WebSocket handler)
+├── narada_api_handler (REST API handler)
 └── priv/static/index.html (Frontend SPA)
 ```
 
@@ -116,13 +116,13 @@ All communication uses JSON over WebSocket at `/ws`.
 erlang-apps/
 ├── rebar.config              # Build configuration & dependencies
 ├── src/
-│   ├── whatsapp.app.src      # OTP application resource file
-│   ├── whatsapp_app.erl      # Application behaviour
-│   ├── whatsapp_sup.erl      # Supervisor
-│   ├── whatsapp_user_server.erl  # User management GenServer
-│   ├── whatsapp_chat_server.erl  # Chat & messaging GenServer
-│   ├── whatsapp_ws_handler.erl   # WebSocket handler
-│   └── whatsapp_api_handler.erl  # REST API handler
+│   ├── narada.app.src        # OTP application resource file
+│   ├── narada_app.erl        # Application behaviour
+│   ├── narada_sup.erl        # Supervisor
+│   ├── narada_user_server.erl    # User management GenServer
+│   ├── narada_chat_server.erl    # Chat & messaging GenServer
+│   ├── narada_ws_handler.erl     # WebSocket handler
+│   └── narada_api_handler.erl    # REST API handler
 ├── priv/
 │   └── static/
 │       └── index.html        # Frontend SPA

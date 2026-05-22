@@ -1,4 +1,4 @@
--module(whatsapp_sup).
+-module(narada_sup).
 -behaviour(supervisor).
 
 -export([start_link/0]).
@@ -15,14 +15,14 @@ init([]) ->
     },
     Children = [
         #{
-            id => whatsapp_user_server,
-            start => {whatsapp_user_server, start_link, []},
+            id => narada_user_server,
+            start => {narada_user_server, start_link, []},
             restart => permanent,
             type => worker
         },
         #{
-            id => whatsapp_chat_server,
-            start => {whatsapp_chat_server, start_link, []},
+            id => narada_chat_server,
+            start => {narada_chat_server, start_link, []},
             restart => permanent,
             type => worker
         }

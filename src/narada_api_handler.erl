@@ -1,4 +1,4 @@
--module(whatsapp_api_handler).
+-module(narada_api_handler).
 -behaviour(cowboy_handler).
 
 -export([init/2]).
@@ -8,7 +8,7 @@ init(Req0, State) ->
     handle_request(Method, Req0, State).
 
 handle_request(<<"GET">>, Req0, State) ->
-    {ok, Users} = whatsapp_user_server:list_users(),
+    {ok, Users} = narada_user_server:list_users(),
     Body = jsx:encode(#{users => Users}),
     Req = cowboy_req:reply(200,
         #{<<"content-type">> => <<"application/json">>},
